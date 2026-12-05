@@ -32,11 +32,16 @@ h1{font-size:clamp(36px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;font-
 h2{font-size:14px;letter-spacing:.04em;color:var(--soft);margin-bottom:18px}
 h3{font-size:15px;margin-bottom:6px;color:var(--ink)}
 p{margin:0 0 12px}
-nav{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 28px;padding-block:20px;font-size:14px}
-nav .me{color:var(--ink)}
-nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
-nav ul a{color:var(--soft)}
-nav ul a:hover{color:var(--acc);text-decoration:none}
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.stuck{border-bottom-color:var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 28px;padding-block:12px;font-size:14px}
+nav .me{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--raise);color:var(--ink);font-weight:500;font-size:13px;letter-spacing:.02em}
+nav .me:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 6px;list-style:none;margin:0;padding:0}
+nav ul a{display:block;padding:6px 10px;border-radius:7px;color:var(--soft)}
+nav ul a:hover{color:var(--ink);background:var(--raise);text-decoration:none}
+nav ul a[aria-current=true]{color:var(--acc);background:var(--acc-soft)}
+section,footer{scroll-margin-top:64px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,36px)}
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,3.5vw,44px);align-items:center}
 .hero img{width:clamp(120px,16vw,188px);aspect-ratio:1;border-radius:14px;object-fit:cover;display:block}
@@ -94,9 +99,9 @@ footer h3{margin:0}
 </style>
 </head>
 <body>
-<div class="band" style="padding-block:0"><div class="wrap">
+<div class="band top" style="padding-block:0"><div class="wrap">
 <nav aria-label="Sections">
-  <a class="me" href="#top">~/cristiano</a>
+  <a class="me" href="#top" aria-label="Back to the top">CM</a>
   <ul><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#teaching">Teaching and Service</a></li><li><a href="#contact">Find Me</a></li></ul>
 </nav>
 </div></div>
@@ -250,6 +255,27 @@ footer h3{margin:0}
     show(0);
     section.hidden = false;
   }
+}
+</script>
+<script>
+{
+  // Sticky bar: a hairline once the page scrolls; the link of the section in view is marked.
+  const bar = document.querySelector('.top');
+  const links = [...bar.querySelectorAll('nav ul a')];
+  const targets = links.map(a => document.querySelector(a.getAttribute('href')));
+  let queued = false;
+  const update = () => {
+    queued = false;
+    bar.classList.toggle('stuck', scrollY > 4);
+    const line = bar.offsetHeight + innerHeight * 0.3;
+    let current = -1;
+    targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= line) current = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = targets.length - 1;
+    links.forEach((a, i) => a.setAttribute('aria-current', i === current));
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, {passive: true});
+  addEventListener('resize', update);
+  update();
 }
 </script>
 </body>
