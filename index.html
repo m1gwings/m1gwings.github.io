@@ -4,28 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cristiano Migali</title>
-<meta name="description" content="Cristiano Migali, PhD student in machine learning at Politecnico di Milano: online learning, bandits and learning from ranking feedback.">
+<meta name="description" content="Cristiano Migali, PhD student in machine learning at Politecnico di Milano (PoliMi): theory of online learning, bandits and learning from feedback beyond rewards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Fira+Mono:wght@400;500&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: an academic home page in the look of his own desktop tools
-   IDEA a quiet panel of facts, labelled in monospace like a terminal
-   PICTURE the portrait, square with rounded corners
-   COLOUR Desk's slate ground, light ink, sage accent, amber for highlights; a light version of the same
-   TYPE Fira Sans + Fira Mono
-   LAYOUT laptop: portrait left, name, role, pitch and links right; phone: portrait above the text */
+   COLOUR white ground, dark ink, grey text, one blue accent
+   TYPE Fira Sans for reading, Fira Mono for labels, dates and venues; Noto Color Emoji for emojis
+   LAYOUT laptop: centred card with portrait and pitch, then sections in panels; phone: one column */
 :root{color-scheme:light;--bg:#fff;--panel:#fff;--raise:#f4f6f9;--line:#e2e6eb;--ink:#1b1f24;--soft:#59636e;--faint:#8b949e;--acc:#3474e0;--acc-soft:#f1f6fe}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Fira Sans","Noto Color Emoji",system-ui,sans-serif;overflow-x:clip}
-.mono,nav,h2,h3,.role,.links a,.yr,.pub .v,.tag,.news strong{font-family:"Fira Mono","Noto Color Emoji",ui-monospace,monospace}
+.mono,nav,h2,h3,.role,.links a,.yr,.pub .v,.news strong{font-family:"Fira Mono","Noto Color Emoji",ui-monospace,monospace}
 .news b{font-weight:600}
 a{color:var(--acc);text-decoration:none}
 .emo{font-family:"Noto Color Emoji",sans-serif;font-style:normal;font-weight:400}
 a:hover{text-decoration:underline;text-underline-offset:3px}
 img{max-width:100%}
-.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(18px,2.4vw,34px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1080px;margin-inline:auto}
 h1,h2,h3{margin:0;font-weight:500}
 h1{font-size:clamp(36px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:600}
@@ -44,7 +42,7 @@ nav ul a[aria-current=true]{color:var(--acc);background:var(--acc-soft)}
 section,footer{scroll-margin-top:64px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,36px)}
 .hero{display:grid;grid-template-columns:auto minmax(0,640px);justify-content:center;gap:clamp(22px,3.5vw,44px);align-items:center}
-.hero img{width:clamp(120px,16vw,188px);aspect-ratio:1;border-radius:14px;object-fit:cover;display:block}
+.hero img{width:clamp(120px,16vw,188px);height:auto;aspect-ratio:1;border-radius:14px;object-fit:cover;display:block}
 .role{color:var(--soft);margin:10px 0 16px;font-size:15px}
 .pitch{font-size:17.5px;max-width:36em}
 .hl{color:var(--ink);font-weight:600}
@@ -63,13 +61,11 @@ section,footer{scroll-margin-top:64px}
 .news-dots button[aria-current=true]::before{background:var(--acc)}
 @media(prefers-reduced-motion:reduce){.news-items{gap:10px}.news-item{grid-area:auto}.news-item[aria-hidden=true]{opacity:1;visibility:visible}.news-dots{display:none}}
 .threads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.threads article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-.threads article{display:flex;flex-direction:column}
+.threads article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column}
 .threads p{color:var(--soft);font-size:15px}
-.res{list-style:none;margin:auto 0 0;padding:0}
+.res{list-style:none;margin:4px 0 0;padding:0}
 .res li{padding-block:9px;border-top:1px solid var(--line);font-size:14.5px;display:grid;gap:2px}
 .where{font-family:"Fira Mono","Noto Color Emoji",ui-monospace,monospace;font-size:12.5px;color:var(--soft)}
-.where .tag{margin-left:6px}
 .pubs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 24px}
 .pubs h3{grid-column:1/-1;font-family:"Fira Mono",monospace;font-size:13px;color:var(--faint);margin:22px 0 4px}
 .pubs h3:first-child{margin-top:0}
@@ -81,10 +77,9 @@ a.t:hover{color:var(--acc)}
 .pub .a{display:block;font-size:14.5px;color:var(--soft)}
 .pub .v{display:block;font-size:12.5px;color:var(--soft)}
 .pub .a u{color:var(--ink);text-decoration:none}
-.tag{display:inline-block;margin-left:8px;padding:0 6px;border-radius:5px;font-size:12px;color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);white-space:nowrap}
-.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.stack{display:flex;flex-direction:column;gap:12px}
-.stack>.box:last-child{flex:1}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stack{display:contents}
+.stack:last-child>.box{grid-column:1/-1}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .box h3{margin-bottom:10px}
 .box ul{margin:0;padding:0;list-style:none}
@@ -100,11 +95,10 @@ a.t:hover{color:var(--acc)}
 footer .wrap{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px}
 footer h3{margin:0}
 .find{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-family:"Fira Mono","Noto Color Emoji",ui-monospace,monospace;font-size:13.5px;color:var(--soft)}
-.find li{display:flex;gap:10px;align-items:baseline}
-.find li{gap:8px}
+.find li{display:flex;gap:8px;align-items:baseline}
 .find li span{flex:none}
-@media(max-width:900px){.threads,.bento{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero img{width:132px}.pubs{grid-template-columns:minmax(0,1fr)}.yr{padding-bottom:0}.pub{border-top:0;padding-top:2px}.pitch{font-size:16.5px}}
+@media(max-width:900px){.threads{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}nav .me{display:none}nav{font-size:13px;gap:4px 12px}nav ul{gap:2px}nav ul a{padding:5px 6px}.hero{grid-template-columns:minmax(0,1fr)}.hero img{width:132px}.pubs{grid-template-columns:minmax(0,1fr)}.yr{padding-bottom:0}.pub{border-top:0;padding-top:2px}.pitch{font-size:16.5px}}
 </style>
 </head>
 <body>
@@ -123,7 +117,7 @@ footer h3{margin:0}
     <p class="pitch">I work on the theory of <b class="hl">online learning</b>. Lately I focus on learning from feedback <b class="hl">beyond rewards</b>: preferences, partial rankings, benchmarks.</p>
     <div class="links">
       <a href="mailto:cristiano.migali@polimi.it"><span class="emo" aria-hidden="true">✉️</span>Email</a>
-      <a href="https://scholar.google.com/citations?user=GwD8QoQAAAAJ"><span class="emo" aria-hidden="true">🎓</span>Google Scholar</a>
+      <a href="https://scholar.google.com/citations?user=GwD8QoQAAAAJ"><span class="emo" aria-hidden="true">📚</span>Google Scholar</a>
       <a href="https://www.linkedin.com/in/migwings"><span class="emo" aria-hidden="true">💼</span>LinkedIn</a>
       <a href="https://github.com/m1gwings"><span class="emo" aria-hidden="true">💻</span>GitHub</a>
     </div>
@@ -180,7 +174,7 @@ footer h3{margin:0}
     <span class="yr">2026</span><p class="pub"><a class="t" href="https://openreview.net/pdf?id=ZAFUMnQ7Xe">Robust Learning to Rank from Incomplete Rankings under Positional Censoring</a><span class="a"><u>Cristiano Migali</u>, Gianmarco Genalti, Alberto Maria Metelli, Marco Mussi</span><span class="v">EIML @ ICML 2026 (<span class="emo" aria-hidden="true">✨</span> spotlight)</span></p>
     <h3>Under Review</h3>
     <span class="yr">2026</span><p class="pub"><span class="t">Worst-Case Regret Bounds for Combinatorial Bandits with Stopped Ranking Feedback</span><span class="a"><u>Cristiano Migali</u>, Gianmarco Genalti, Alberto Maria Metelli, Marco Mussi</span><span class="v">JAIR</span></p>
-    <span class="yr">2026</span><p class="pub"><span class="t">Combinatorial Bandits with Random Utility Model Feedback</span><span class="a"><u>Cristiano Migali</u>, Diego Alovisetti, Gianmarco Genalti, Marco Mussi, Alberto Maria Metelli</span><span class="v">AISTATS 2027 (under review)</span></p>
+    <span class="yr">2026</span><p class="pub"><span class="t">Combinatorial Bandits with Random Utility Model Feedback</span><span class="a"><u>Cristiano Migali</u>, Diego Alovisetti, Gianmarco Genalti, Marco Mussi, Alberto Maria Metelli</span><span class="v">AISTATS 2027</span></p>
   </div>
 </div></section>
 
@@ -189,9 +183,9 @@ footer h3{margin:0}
   <div class="bento">
     <div class="stack">
       <div class="box edu"><h3><span class="emo" aria-hidden="true">🎓</span> Education</h3><ul>
-      <li><span class="it">Ph.D. in Information Technology</span><span class="when">2025–now</span><span class="d">PoliMi</span></li>
-      <li><span class="it">M.Sc. in Computer Science and Engineering</span><span class="when">2023–2025</span><span class="d">PoliMi, 110/110 cum laude</span></li>
-      <li><span class="it">B.Sc. in Engineering of Computing Systems</span><span class="when">2020–2023</span><span class="d">PoliMi, 110/110 cum laude</span></li>
+      <li><span class="it">PhD in Information Technology</span><span class="when">2025–now</span><span class="d">PoliMi</span></li>
+      <li><span class="it">MSc in Computer Science and Engineering</span><span class="when">2023–2025</span><span class="d">PoliMi, 110/110 cum laude</span></li>
+      <li><span class="it">BSc in Engineering of Computing Systems</span><span class="when">2020–2023</span><span class="d">PoliMi, 110/110 cum laude</span></li>
     </ul></div>
       <div class="box"><h3><span class="emo" aria-hidden="true">🤝🏻</span> Service</h3><ul>
       <li class="sub">Reviewer</li><li><span class="it">NeurIPS</span><span class="when">2025, 2026</span></li><li><span class="it">ICML</span><span class="when">2026</span></li><li><span class="it">AISTATS</span><span class="when">2027</span></li>
@@ -220,9 +214,9 @@ footer h3{margin:0}
 <footer class="band" id="contact"><div class="wrap">
   <h3>Find Me</h3>
   <ul class="find">
-    <li><span class="emo" aria-hidden="true">📍</span>Office 21, Building 21, DEIB, PoliMi</li>
+    <li><span class="emo" aria-hidden="true">📍</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Politecnico+di+Milano+Edificio+21%2C+Via+Golgi+39%2C+Milano">Office 21, Building 21, DEIB, PoliMi</a></li>
     <li><span class="emo" aria-hidden="true">✉️</span><a href="mailto:cristiano.migali@polimi.it">cristiano.migali@polimi.it</a></li>
-    <li><span class="emo" aria-hidden="true">🎓</span><a href="https://scholar.google.com/citations?user=GwD8QoQAAAAJ">Google Scholar</a></li>
+    <li><span class="emo" aria-hidden="true">📚</span><a href="https://scholar.google.com/citations?user=GwD8QoQAAAAJ">Google Scholar</a></li>
     <li><span class="emo" aria-hidden="true">💼</span><a href="https://www.linkedin.com/in/migwings">LinkedIn</a></li>
     <li><span class="emo" aria-hidden="true">💻</span><a href="https://github.com/m1gwings">GitHub</a></li>
   </ul>
