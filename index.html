@@ -19,7 +19,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Fira Sans","Noto Color Emoji",system-ui,sans-serif;overflow-x:clip}
-.mono,nav,h2,h3,.role,.links a,.yr,.pub .v,.tag,.cols li span,.news strong{font-family:"Fira Mono","Noto Color Emoji",ui-monospace,monospace}
+.mono,nav,h2,h3,.role,.links a,.yr,.pub .v,.tag,.news strong{font-family:"Fira Mono","Noto Color Emoji",ui-monospace,monospace}
 .news b{font-weight:600}
 a{color:var(--acc);text-decoration:none}
 .emo{font-family:"Noto Color Emoji",sans-serif;font-style:normal;font-weight:400}
@@ -82,19 +82,26 @@ a.t:hover{color:var(--acc)}
 .pub .v{display:block;font-size:12.5px;color:var(--soft)}
 .pub .a u{color:var(--ink);text-decoration:none}
 .tag{display:inline-block;margin-left:8px;padding:0 6px;border-radius:5px;font-size:12px;color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);white-space:nowrap}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.cols>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-.cols ul{margin:0;padding:0;list-style:none}
-.cols li{padding-block:8px;border-top:1px solid var(--line);font-size:15px}
-.cols li:first-child{border-top:0;padding-top:2px}
-.cols li span{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.stack>.box:last-child{flex:1}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.box h3{margin-bottom:10px}
+.box ul{margin:0;padding:0;list-style:none}
+.box li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding-block:8px;border-top:1px solid var(--line);font-size:15px}
+.box li:first-child{border-top:0;padding-top:0}
+.it{font-weight:500}
+.it a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.it a:hover{color:var(--acc);text-decoration-color:currentColor}
+.when{font-family:"Fira Mono",ui-monospace,monospace;font-size:12.5px;color:var(--faint);white-space:nowrap}
+.d{grid-column:1/-1;color:var(--soft);font-size:13.5px}
 footer .wrap{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px}
 footer h3{margin:0}
 .find{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-family:"Fira Mono","Noto Color Emoji",ui-monospace,monospace;font-size:13.5px;color:var(--soft)}
 .find li{display:flex;gap:10px;align-items:baseline}
 .find li{gap:8px}
 .find li span{flex:none}
-@media(max-width:900px){.threads,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.threads,.bento{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero img{width:132px}.pubs{grid-template-columns:minmax(0,1fr)}.yr{padding-bottom:0}.pub{border-top:0;padding-top:2px}.pitch{font-size:16.5px}}
 </style>
 </head>
@@ -102,7 +109,7 @@ footer h3{margin:0}
 <div class="band top" style="padding-block:0"><div class="wrap">
 <nav aria-label="Sections">
   <a class="me" href="#" aria-label="Back to the top">~/cristiano</a>
-  <ul><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#teaching">Teaching and Service</a></li><li><a href="#contact">Find Me</a></li></ul>
+  <ul><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#background">Background</a></li><li><a href="#contact">Find Me</a></li></ul>
 </nav>
 </div></div>
 
@@ -175,24 +182,36 @@ footer h3{margin:0}
   </div>
 </div></section>
 
-<section class="band" id="teaching"><div class="wrap">
-  <h2>Teaching and Service</h2>
-  <div class="cols">
-    <div><h3>Teaching</h3><ul>
-      <li>Teaching Assistant, Computer Science<span>C and Fortran exercise sessions for about 190 civil engineering students, Politecnico di Milano, 2026</span></li>
-      <li>Tutorial on Tabular Reinforcement Learning<span>Reinforcement Learning Summer School (RLSS), Milan, 2026</span></li>
-      <li>Co-Supervisor of Two M.Sc. Research Projects<span>Benchmarking from binary feedback; learning from incomplete preferences with item features</span></li>
+<section class="band" id="background"><div class="wrap">
+  <h2>Background</h2>
+  <div class="bento">
+    <div class="stack">
+      <div class="box edu"><h3><span class="emo" aria-hidden="true">🎓</span> Education</h3><ul>
+      <li><span class="it">Ph.D. in Information Technology</span><span class="when">2025–now</span><span class="d">Politecnico di Milano</span></li>
+      <li><span class="it">M.Sc. in Computer Science and Engineering</span><span class="when">2023–2025</span><span class="d">Politecnico di Milano, 110/110 cum laude</span></li>
+      <li><span class="it">B.Sc. in Engineering of Computing Systems</span><span class="when">2020–2023</span><span class="d">Politecnico di Milano, 110/110 cum laude</span></li>
     </ul></div>
-    <div><h3>Service</h3><ul>
-      <li>Reviewer<span>NeurIPS 2025 and 2026, ICML 2026, AISTATS 2027</span></li>
-      <li>Pre-Screening Evaluator<span>ELLIS PhD Program, 2026</span></li>
-      <li>Volunteer<span>RLSS 2026, co-organized with the ELLIS Unit Milan</span></li>
+      <div class="box"><h3><span class="emo" aria-hidden="true">🤝🏻</span> Service</h3><ul>
+      <li><span class="it">Reviewer</span><span class="when">2025–now</span><span class="d">NeurIPS 2025, 2026 · ICML 2026 · AISTATS 2027</span></li>
     </ul></div>
-    <div><h3>Before the PhD</h3><ul>
-      <li>M.Sc. and B.Sc. in Computer Science and Engineering<span>Politecnico di Milano, both 110/110 cum laude</span></li>
-      <li>Italian Olympiad in Informatics, CyberChallenge.IT<span>Competitive programming and security, 2018–2020</span></li>
-      <li>Open-Source Go Libraries<span><a href="https://github.com/m1gwings/treedrawer">treedrawer</a> draws trees in the terminal; <a href="https://github.com/m1gwings/livegollection">livegollection</a> syncs collections over WebSockets</span></li>
+    </div>
+    <div class="stack">
+      <div class="box"><h3><span class="emo" aria-hidden="true">👨🏻‍🏫</span> Teaching</h3><ul>
+      <li><span class="it">Teaching Assistant, Computer Science</span><span class="when">2026</span><span class="d">C and Fortran exercise sessions, Politecnico di Milano</span></li>
+      <li><span class="it"><a href="https://gianmtedeschi.github.io/tutorial-rlss26/">Tutorial on Tabular RL</a></span><span class="when">2026</span><span class="d">Reinforcement Learning Summer School (RLSS), Milan</span></li>
     </ul></div>
+      <div class="box"><h3><span class="emo" aria-hidden="true">🏆</span> Competitions</h3><ul>
+      <li><span class="it">Italian Olympiad in Informatics</span><span class="when">2018, 2019</span><span class="d">Competitive programming</span></li>
+      <li><span class="it">CyberChallenge.IT</span><span class="when">2020</span><span class="d">Attack and defense security competition</span></li>
+    </ul></div>
+    </div>
+    <div class="stack">
+      <div class="box oss"><h3><span class="emo" aria-hidden="true">💻</span> Open Source</h3><ul>
+      <li><span class="it"><a href="https://github.com/m1gwings/experiments-wo-stress">Experiments W/O Stress</a></span><span class="when">2026–now</span><span class="d">Python library for ML paper experiments: YAML studies, checkpoints, parallel and reproducible runs, plots</span></li>
+      <li><span class="it"><a href="https://github.com/m1gwings/livegollection">livegollection</a></span><span class="when">2021–2022</span><span class="d">Go library to sync collections between server and clients over WebSockets</span></li>
+      <li><span class="it"><a href="https://github.com/m1gwings/treedrawer">treedrawer</a></span><span class="when">2020</span><span class="d">Go library to draw trees in the terminal</span></li>
+    </ul></div>
+    </div>
   </div>
 </div></section>
 
