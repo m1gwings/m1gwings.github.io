@@ -7,114 +7,104 @@
 <meta name="description" content="Cristiano Migali, PhD student in machine learning at Politecnico di Milano: online learning, bandits and learning from ranking feedback.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Fira+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: an academic home page, calm and exact
-   IDEA a ranking settling into place, the feedback this research learns from
-   PICTURE a bump chart of six options whose estimated ranks cross early and settle as rankings arrive
-   COLOUR white ground, ink #14110f, the burgundy of his CV #800021, warm greys
-   TYPE Spectral 500 + Inter
-   LAYOUT laptop: name, portrait and pitch left, chart right; phone: name and portrait, chart, pitch */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#141012);--ink:light-dark(#14110f,#f1ece9);--soft:light-dark(#5d5753,#b3aaa6);--line:light-dark(#e7e2df,#2e2729);--acc:light-dark(#800021,#ec7d93);--tint:light-dark(#f8f1f2,#1f171a);--quiet:light-dark(#cfc8c4,#4c4245)}
+/* VOICE work: an academic home page in the look of his own desktop tools
+   IDEA a quiet panel of facts, labelled in monospace like a terminal
+   PICTURE the portrait, square with rounded corners
+   COLOUR Desk's slate ground, light ink, sage accent, amber for highlights; a light version of the same
+   TYPE Fira Sans + Fira Mono
+   LAYOUT laptop: portrait left, name, role, pitch and links right; phone: portrait above the text */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f5,#15171a);--panel:light-dark(#fff,#1a1d21);--raise:light-dark(#eceef0,#22272e);--line:light-dark(#dde1e5,#2b3138);--ink:light-dark(#1a1d21,#d5d9df);--soft:light-dark(#5b636d,#858d97);--faint:light-dark(#8a929c,#565e68);--acc:light-dark(#4b7a35,#8fbd78);--warm:light-dark(#9a6f12,#d9b25f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--acc);text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+.mono,nav,h2,h3,.role,.links a,.yr,.pub .v,.tag,.venues,.cols li span,footer p,.news strong{font-family:"Fira Mono",ui-monospace,monospace}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
 img{max-width:100%}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1180px;margin-inline:auto}
-h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(40px,5.2vw,60px)}
-h2{font-size:clamp(28px,3vw,36px);margin-bottom:24px}
-h3{font-size:21px;margin-bottom:6px}
-p{margin:0 0 14px}
-nav{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 28px;padding-block:22px;border-bottom:1px solid var(--line)}
-nav .me{font-family:Spectral,Georgia,serif;font-size:21px;color:var(--ink);text-decoration:none}
-nav ul{display:flex;flex-wrap:wrap;gap:4px 24px;list-style:none;margin:0;padding:0}
-nav ul a{color:var(--soft);text-decoration:none;font-size:15px}
-nav ul a:hover{color:var(--acc)}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
-.who{display:flex;align-items:center;gap:22px;margin-bottom:26px}
-.who img{width:116px;height:116px;border-radius:50%;object-fit:cover;flex:none}
-.role{color:var(--soft);margin:10px 0 0;font-size:16px}
-.pitch{font-size:18px;max-width:34em}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin-inline:auto}
+h1,h2,h3{margin:0;font-weight:500}
+h1{font-size:clamp(36px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:600}
+h2{font-size:14px;letter-spacing:.04em;color:var(--soft);margin-bottom:18px}
+h3{font-size:15px;margin-bottom:6px;color:var(--ink)}
+p{margin:0 0 12px}
+nav{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 28px;padding-block:20px;font-size:14px}
+nav .me{color:var(--ink)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--soft)}
+nav ul a:hover{color:var(--acc);text-decoration:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,36px)}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,3.5vw,44px);align-items:center}
+.hero img{width:clamp(120px,16vw,188px);aspect-ratio:1;border-radius:14px;object-fit:cover;display:block}
+.role{color:var(--acc);margin:10px 0 16px;font-size:15px}
+.pitch{font-size:17.5px;max-width:36em}
 .aside{color:var(--soft);margin:0}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
-.links a:hover{border-color:var(--acc);color:var(--acc)}
-.links a.main{background:var(--acc);border-color:var(--acc);color:var(--bg)}
-.links a.main:hover{filter:brightness(1.12);color:var(--bg)}
-.fig{position:relative;min-height:400px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-figure{margin:0}
-figcaption{color:var(--soft);font-size:14px;margin-top:12px;max-width:40em}
-svg text{font:13.5px Inter,system-ui,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
-.news{background:var(--tint)}
-.news .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
-.news strong{font-family:Spectral,Georgia,serif;font-weight:600;font-size:20px;color:var(--acc)}
-.threads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
-.threads article{border-top:2px solid var(--ink);padding-top:16px}
-.threads article:first-child{border-top-color:var(--acc)}
-.threads p{color:var(--soft);font-size:15.5px}
-.threads .venues{font-size:14px;color:var(--ink)}
-.project{margin-top:34px;padding:20px 24px;border:1px solid var(--line);border-radius:12px;max-width:62em}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;background:var(--raise);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13.5px}
+.links a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+.links a.main{background:var(--acc);border-color:var(--acc);color:var(--panel)}
+.links a.main:hover{filter:brightness(1.08);color:var(--panel)}
+.news{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;border-left:3px solid var(--warm);padding:16px 22px}
+.news strong{font-weight:500;font-size:14px;color:var(--warm)}
+.threads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.threads article{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:16px 18px}
+.threads p{color:var(--soft);font-size:15px}
+.threads .venues{font-size:12.5px;color:var(--ink);margin:0}
+.project{margin-top:12px;font-size:15px;color:var(--soft)}
 .project p{margin:0}
-.pubs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 28px}
-.pubs h3{grid-column:1/-1;font-size:19px;margin:26px 0 8px;color:var(--soft)}
+.project strong{color:var(--ink);font-weight:500}
+.pubs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 24px}
+.pubs h3{grid-column:1/-1;font-family:"Fira Mono",monospace;font-size:13px;color:var(--faint);margin:22px 0 4px}
 .pubs h3:first-child{margin-top:0}
-.yr{font-variant-numeric:tabular-nums;color:var(--soft);padding-block:12px;border-top:1px solid var(--line)}
-.pub{padding-block:12px;border-top:1px solid var(--line)}
-.pub .t{font-weight:500;display:block}
-.pub .a,.pub .v{display:block;font-size:15px;color:var(--soft)}
-.pub .a u{color:var(--ink);text-decoration:none;font-weight:500}
-.tag{display:inline-block;margin-left:6px;font-size:13px;font-weight:500;color:var(--acc);white-space:nowrap}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.yr{color:var(--soft);font-size:13.5px;padding-block:12px;border-top:1px solid var(--line)}
+.pub{padding-block:10px;border-top:1px solid var(--line);margin:0}
+.pub .t{font-weight:500;display:block;color:var(--ink)}
+a.t{color:var(--ink)}
+a.t:hover{color:var(--acc)}
+.pub .a{display:block;font-size:14.5px;color:var(--soft)}
+.pub .v{display:block;font-size:12.5px;color:var(--soft)}
+.pub .a u{color:var(--ink);text-decoration:none}
+.tag{display:inline-block;margin-left:8px;padding:0 6px;border-radius:5px;font-size:12px;color:var(--warm);border:1px solid color-mix(in srgb,var(--warm) 45%,transparent);white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cols>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .cols ul{margin:0;padding:0;list-style:none}
-.cols li{padding-block:10px;border-top:1px solid var(--line);font-size:15.5px}
-.cols li span{display:block;color:var(--soft);font-size:14.5px}
-footer{border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:baseline}
-footer h2{margin:0}
-footer p{margin:0;color:var(--soft)}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.fig{min-height:320px}.threads,.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.who img{width:88px;height:88px}.pubs{grid-template-columns:minmax(0,1fr)}.yr{border-top:1px solid var(--line);padding-bottom:0}.pub{border-top:0;padding-top:4px}.pitch{font-size:17px}}
+.cols li{padding-block:8px;border-top:1px solid var(--line);font-size:15px}
+.cols li:first-child{border-top:0;padding-top:2px}
+.cols li span{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;align-items:baseline;border-top:1px solid var(--line);padding-top:20px}
+footer p{margin:0;color:var(--soft);font-size:13.5px}
+@media(max-width:900px){.threads,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero img{width:132px}.pubs{grid-template-columns:minmax(0,1fr)}.yr{padding-bottom:0}.pub{border-top:0;padding-top:2px}.pitch{font-size:16.5px}}
 </style>
 </head>
 <body>
 <div class="band" style="padding-block:0"><div class="wrap">
 <nav aria-label="Sections">
-  <a class="me" href="#top">Cristiano Migali</a>
+  <a class="me" href="#top">~/cristiano</a>
   <ul><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#teaching">Teaching and service</a></li><li><a href="#contact">Contact</a></li></ul>
 </nav>
 </div></div>
 
-<header class="band" id="top"><div class="wrap hero">
+<header class="band" id="top" style="padding-top:0"><div class="wrap panel hero">
+  <img src="assets/cristiano.jpg" alt="Portrait of Cristiano Migali" width="188" height="188">
   <div>
-    <div class="who">
-      <img src="assets/cristiano.jpg" alt="Portrait of Cristiano Migali" width="116" height="116">
-      <div>
-        <h1>Cristiano Migali</h1>
-        <p class="role">PhD student in machine learning, Politecnico di Milano</p>
-      </div>
-    </div>
-    <p class="pitch">I study how a learning agent should act when the feedback it gets is a ranking rather than a number: a person orders the options they were shown, and the agent must decide what to show next. Comparisons and rankings are the feedback behind reinforcement learning from human feedback (RLHF). My work asks what can be learned from them, how fast, and with which provable guarantees.</p>
+    <h1>Cristiano Migali</h1>
+    <p class="role">PhD Student in Machine Learning @ PoliMi</p>
+    <p class="pitch">I work on the theory of online learning. Lately I focus on agents that learn from preferences instead of rewards: rankings and comparisons, the feedback behind RLHF.</p>
     <p class="aside">Outside research, I do powerlifting.</p>
     <div class="links">
-      <a class="main" href="mailto:cristiano.migali@polimi.it">Email me</a>
+      <a class="main" href="mailto:cristiano.migali@polimi.it">Email</a>
       <a href="https://scholar.google.com/citations?user=GwD8QoQAAAAJ">Google Scholar</a>
       <a href="https://www.linkedin.com/in/migwings">LinkedIn</a>
       <a href="https://github.com/m1gwings">GitHub</a>
     </div>
   </div>
-  <figure>
-    <div class="fig" id="bump" role="img" aria-label="Bump chart: the estimated ranks of six options cross during the first rounds and settle on the true order, option A first, after about a thousand rounds."></div>
-    <figcaption>Illustration: a learner's estimated ranking of six options as rankings arrive. Early estimates cross; with more feedback the order settles on the true one.</figcaption>
-  </figure>
 </div></header>
 
-<section class="band news" aria-label="News"><div class="wrap">
+<section class="band" aria-label="News" style="padding-block:0"><div class="wrap panel news">
   <strong>At NeurIPS 2026 in Sydney</strong>
   <span>Poster #S910, <em>Worst-Case Regret Bounds for Combinatorial Bandits with Ranking Feedback</em>, Tuesday 8 December, 10:00–13:00. Come and say hi.</span>
 </div></section>
@@ -181,42 +171,10 @@ footer p{margin:0;color:var(--soft)}
 </div></section>
 
 <footer class="band" id="contact"><div class="wrap">
-  <h2>Let's talk</h2>
+  <h3>Contact</h3>
   <p>DEIB, Politecnico di Milano · <a href="mailto:cristiano.migali@polimi.it">cristiano.migali@polimi.it</a> · <a href="https://scholar.google.com/citations?user=GwD8QoQAAAAJ">Google Scholar</a> · <a href="https://www.linkedin.com/in/migwings">LinkedIn</a> · <a href="https://github.com/m1gwings">GitHub</a></p>
 </div></footer>
 
-<script>
-{
-  const items = ['A', 'B', 'C', 'D', 'E', 'F'];
-  // Estimated order (best first) at rounds 10^0, 10^0.5, ..., 10^4: crossings early, the true order at the end.
-  const orders = ['DAFBEC', 'ADBFCE', 'BADCFE', 'ABDCFE', 'ABCDFE', 'ABCDEF', 'ABCDEF', 'ABCDEF', 'ABCDEF'];
-  const box = document.getElementById('bump');
-  let drawn = false;
-  const draw = () => {
-    const W = box.clientWidth, H = box.clientHeight, m = {l: 36, r: 34, t: 34, b: 40};
-    const x = i => m.l + i * (W - m.l - m.r) / (orders.length - 1);
-    const y = r => m.t + r * (H - m.t - m.b) / (items.length - 1);
-    const ranks = items.map(it => orders.map(o => o.indexOf(it)));
-    const path = rs => rs.map((r, i) => i ? `C${x(i - .5)},${y(rs[i - 1])} ${x(i - .5)},${y(r)} ${x(i)},${y(r)}` : `M${x(0)},${y(r)}`).join('');
-    const lines = ranks.map((rs, k) => `<path class="rank" d="${path(rs)}" fill="none" stroke="${k ? 'var(--quiet)' : 'var(--acc)'}" stroke-width="${k ? 2.5 : 5}" stroke-linecap="round"/>`);
-    lines.push(lines.shift()); // the best option is drawn on top
-    const ends = ranks.map((rs, k) => `<circle cx="${x(orders.length - 1)}" cy="${y(rs.at(-1))}" r="${k ? 4 : 6}" fill="${k ? 'var(--quiet)' : 'var(--acc)'}"/><text x="${x(orders.length - 1) + 14}" y="${y(rs.at(-1)) + 5}"${k ? '' : ' style="fill:var(--acc);font-weight:600"'}>${items[k]}</text>`);
-    const ranksAxis = items.map((_, r) => `<text x="${m.l - 18}" y="${y(r) + 5}" text-anchor="end">${r + 1}</text>`);
-    const ticks = [0, 2, 4, 6, 8].filter((_, j) => W >= 520 || j % 2 === 0).map(i => `<text x="${x(i)}" y="${H - 12}" text-anchor="${i === 8 ? 'end' : 'middle'}" dx="${i === 8 ? 8 : 0}">${['1', '10', '100', '1k', '10k rounds'][i / 2]}</text>`);
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${ranksAxis.join('')}${ticks.join('')}<text x="${m.l - 18}" y="${m.t - 22}" text-anchor="end">rank</text>${lines.join('')}${ends.join('')}</svg>`;
-    // Draw the lines in once, on the first full-size draw; later redraws show them complete.
-    if (!drawn && W > 0 && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      box.querySelectorAll('.rank').forEach(p => {
-        const len = p.getTotalLength();
-        p.style.strokeDasharray = len;
-        p.animate([{strokeDashoffset: len}, {strokeDashoffset: 0}], {duration: 1600, delay: 150, easing: 'ease-out', fill: 'backwards'});
-      });
-    }
-    drawn = drawn || W > 0;
-  };
-  const ro = new ResizeObserver(draw);
-  ro.observe(box);
-}
-</script>
+
 </body>
 </html>
