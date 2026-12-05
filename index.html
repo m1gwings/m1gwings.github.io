@@ -20,7 +20,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
-.mono,nav,h2,h3,.role,.links a,.yr,.pub .v,.tag,.venues,.cols li span,footer p,.news strong{font-family:"Fira Mono",ui-monospace,monospace}
+.mono,nav,h2,h3,.role,.links a,.yr,.pub .v,.tag,.venues,.cols li span,.news strong{font-family:"Fira Mono",ui-monospace,monospace}
 a{color:var(--acc);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
 img{max-width:100%}
@@ -41,7 +41,6 @@ nav ul a:hover{color:var(--acc);text-decoration:none}
 .hero img{width:clamp(120px,16vw,188px);aspect-ratio:1;border-radius:14px;object-fit:cover;display:block}
 .role{color:var(--acc);margin:10px 0 16px;font-size:15px}
 .pitch{font-size:17.5px;max-width:36em}
-.aside{color:var(--soft);margin:0}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;background:var(--raise);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13.5px}
 .links a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
@@ -74,8 +73,12 @@ a.t:hover{color:var(--acc)}
 .cols li{padding-block:8px;border-top:1px solid var(--line);font-size:15px}
 .cols li:first-child{border-top:0;padding-top:2px}
 .cols li span{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;align-items:baseline;border-top:1px solid var(--line);padding-top:20px}
-footer p{margin:0;color:var(--soft);font-size:13.5px}
+footer .wrap{border-top:1px solid var(--line);padding-top:20px}
+footer h3{margin-bottom:12px}
+.find{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-family:"Fira Mono",ui-monospace,monospace;font-size:13.5px;color:var(--soft)}
+.find li{display:flex;gap:10px;align-items:baseline}
+.find li span{flex:none;width:1.4em;text-align:center}
+.off{margin:22px 0 0;color:var(--soft);font-size:14.5px}
 @media(max-width:900px){.threads,.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero img{width:132px}.pubs{grid-template-columns:minmax(0,1fr)}.yr{padding-bottom:0}.pub{border-top:0;padding-top:2px}.pitch{font-size:16.5px}}
 </style>
@@ -84,7 +87,7 @@ footer p{margin:0;color:var(--soft);font-size:13.5px}
 <div class="band" style="padding-block:0"><div class="wrap">
 <nav aria-label="Sections">
   <a class="me" href="#top">~/cristiano</a>
-  <ul><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#teaching">Teaching and service</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#teaching">Teaching and service</a></li><li><a href="#contact">Find me</a></li></ul>
 </nav>
 </div></div>
 
@@ -94,7 +97,6 @@ footer p{margin:0;color:var(--soft);font-size:13.5px}
     <h1>Cristiano Migali</h1>
     <p class="role">PhD Student in Machine Learning @ PoliMi</p>
     <p class="pitch">I work on the theory of online learning. Lately I focus on learning from feedback beyond numerical rewards: preferences, partial rankings, pass/fail benchmark results.</p>
-    <p class="aside">Outside research, I do powerlifting.</p>
     <div class="links">
       <a class="main" href="mailto:cristiano.migali@polimi.it">Email</a>
       <a href="https://scholar.google.com/citations?user=GwD8QoQAAAAJ">Google Scholar</a>
@@ -105,7 +107,7 @@ footer p{margin:0;color:var(--soft);font-size:13.5px}
 </div></header>
 
 <section class="band" aria-label="News" style="padding-block:0"><div class="wrap panel news">
-  <strong>At NeurIPS 2026 in Sydney</strong>
+  <strong>🇦🇺 At NeurIPS 2026 in Sydney</strong>
   <span>Poster #S910, <em>Worst-Case Regret Bounds for Combinatorial Bandits with Ranking Feedback</em>, Tuesday 8 December, 10:00–13:00. Come and say hi.</span>
 </div></section>
 
@@ -171,8 +173,15 @@ footer p{margin:0;color:var(--soft);font-size:13.5px}
 </div></section>
 
 <footer class="band" id="contact"><div class="wrap">
-  <h3>Contact</h3>
-  <p>DEIB, Politecnico di Milano · <a href="mailto:cristiano.migali@polimi.it">cristiano.migali@polimi.it</a> · <a href="https://scholar.google.com/citations?user=GwD8QoQAAAAJ">Google Scholar</a> · <a href="https://www.linkedin.com/in/migwings">LinkedIn</a> · <a href="https://github.com/m1gwings">GitHub</a></p>
+  <h3>Find me</h3>
+  <ul class="find">
+    <li><span aria-hidden="true">📍</span>Office 21, Building 21, DEIB, Politecnico di Milano</li>
+    <li><span aria-hidden="true">✉️</span><a href="mailto:cristiano.migali@polimi.it">cristiano.migali@polimi.it</a></li>
+    <li><span aria-hidden="true">🎓</span><a href="https://scholar.google.com/citations?user=GwD8QoQAAAAJ">Google Scholar</a></li>
+    <li><span aria-hidden="true">💼</span><a href="https://www.linkedin.com/in/migwings">LinkedIn</a></li>
+    <li><span aria-hidden="true">💻</span><a href="https://github.com/m1gwings">GitHub</a></li>
+  </ul>
+  <p class="off">🏋️ Outside research, I do powerlifting.</p>
 </div></footer>
 
 
