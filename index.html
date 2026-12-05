@@ -7,7 +7,7 @@
 <meta name="description" content="Cristiano Migali, PhD student in machine learning at Politecnico di Milano: online learning, bandits and learning from ranking feedback.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Fira+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Fira+Mono:wght@400;500&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: an academic home page in the look of his own desktop tools
    IDEA a quiet panel of facts, labelled in monospace like a terminal
@@ -15,12 +15,11 @@
    COLOUR Desk's slate ground, light ink, sage accent, amber for highlights; a light version of the same
    TYPE Fira Sans + Fira Mono
    LAYOUT laptop: portrait left, name, role, pitch and links right; phone: portrait above the text */
-:root{color-scheme:light dark;--bg:light-dark(#f3f4f5,#15171a);--panel:light-dark(#fff,#1a1d21);--raise:light-dark(#eceef0,#22272e);--line:light-dark(#dde1e5,#2b3138);--ink:light-dark(#1a1d21,#d5d9df);--soft:light-dark(#5b636d,#858d97);--faint:light-dark(#8a929c,#565e68);--acc:light-dark(#4b7a35,#8fbd78);--warm:light-dark(#9a6f12,#d9b25f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#1c1d20;--panel:#242529;--raise:#2d2f33;--line:#37393e;--ink:#e3e3e5;--soft:#a3a5aa;--faint:#74777c;--acc:#f59e4b}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
-.mono,nav,h2,h3,.role,.links a,.yr,.pub .v,.tag,.venues,.cols li span,.news strong{font-family:"Fira Mono",ui-monospace,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Fira Sans","Noto Color Emoji",system-ui,sans-serif;overflow-x:clip}
+.mono,nav,h2,h3,.role,.links a,.yr,.pub .v,.tag,.venues,.cols li span,.news strong{font-family:"Fira Mono","Noto Color Emoji",ui-monospace,monospace}
 a{color:var(--acc);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
 img{max-width:100%}
@@ -38,21 +37,19 @@ nav ul a{color:var(--soft)}
 nav ul a:hover{color:var(--acc);text-decoration:none}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,36px)}
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,3.5vw,44px);align-items:center}
-.hero{border-top:3px solid var(--acc)}
 .hero img{width:clamp(120px,16vw,188px);aspect-ratio:1;border-radius:14px;object-fit:cover;display:block}
-.role{color:var(--acc);margin:10px 0 16px;font-size:15px}
+.role{color:var(--soft);margin:10px 0 16px;font-size:15px}
 .pitch{font-size:17.5px;max-width:36em}
 .hl{color:var(--acc);font-weight:500}
-.hl2{color:var(--warm);font-weight:500}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .links a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;background:var(--raise);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13.5px}
 .links a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
-.links a.main{background:var(--acc);border-color:var(--acc);color:var(--panel)}
-.links a.main:hover{filter:brightness(1.08);color:var(--panel)}
-.news{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;border-left:3px solid var(--warm);padding:16px 22px}
-.news strong{font-weight:500;font-size:14px;color:var(--warm)}
+.links a.main{background:var(--acc);border-color:var(--acc);color:#1c1d20;font-weight:500}
+.links a.main:hover{filter:brightness(1.08);color:#1c1d20}
+.news{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;border-left:3px solid var(--acc);padding:16px 22px}
+.news strong{font-weight:500;font-size:14px;color:var(--acc)}
 .threads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.threads article{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:16px 18px}
+.threads article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .threads p{color:var(--soft);font-size:15px}
 .threads .venues{font-size:12.5px;color:var(--ink);margin:0}
 .project{margin-top:12px;font-size:15px;color:var(--soft)}
@@ -69,7 +66,7 @@ a.t:hover{color:var(--acc)}
 .pub .a{display:block;font-size:14.5px;color:var(--soft)}
 .pub .v{display:block;font-size:12.5px;color:var(--soft)}
 .pub .a u{color:var(--ink);text-decoration:none}
-.tag{display:inline-block;margin-left:8px;padding:0 6px;border-radius:5px;font-size:12px;color:var(--warm);border:1px solid color-mix(in srgb,var(--warm) 45%,transparent);white-space:nowrap}
+.tag{display:inline-block;margin-left:8px;padding:0 6px;border-radius:5px;font-size:12px;color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);white-space:nowrap}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .cols>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .cols ul{margin:0;padding:0;list-style:none}
@@ -78,13 +75,12 @@ a.t:hover{color:var(--acc)}
 .cols li span{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}
 footer .wrap{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px}
 footer h3{margin:0}
-.find{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-family:"Fira Mono",ui-monospace,monospace;font-size:13.5px;color:var(--soft)}
+.find{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-family:"Fira Mono","Noto Color Emoji",ui-monospace,monospace;font-size:13.5px;color:var(--soft)}
 .find li{display:flex;gap:10px;align-items:baseline}
 .find li{gap:8px}
 .find li span{flex:none}
 @media(max-width:900px){.threads,.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero{border-top:3px solid var(--acc)}
-.hero img{width:132px}.pubs{grid-template-columns:minmax(0,1fr)}.yr{padding-bottom:0}.pub{border-top:0;padding-top:2px}.pitch{font-size:16.5px}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero img{width:132px}.pubs{grid-template-columns:minmax(0,1fr)}.yr{padding-bottom:0}.pub{border-top:0;padding-top:2px}.pitch{font-size:16.5px}}
 </style>
 </head>
 <body>
@@ -100,7 +96,7 @@ footer h3{margin:0}
   <div>
     <h1>Cristiano Migali</h1>
     <p class="role"><span aria-hidden="true">🧑‍🎓</span> PhD Student in Machine Learning @ PoliMi</p>
-    <p class="pitch">I work on the <b class="hl">theory of online learning</b>. Lately I focus on learning from <b class="hl2">feedback beyond numerical rewards</b>: preferences, partial rankings, pass/fail benchmark results.</p>
+    <p class="pitch">I work on the <b class="hl">theory of online learning</b>. Lately I focus on learning from <b class="hl">feedback beyond numerical rewards</b>: preferences, partial rankings, pass/fail benchmark results.</p>
     <div class="links">
       <a class="main" href="mailto:cristiano.migali@polimi.it"><span aria-hidden="true">✉️</span>Email</a>
       <a href="https://scholar.google.com/citations?user=GwD8QoQAAAAJ"><span aria-hidden="true">🎓</span>Google Scholar</a>
