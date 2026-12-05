@@ -310,11 +310,21 @@ footer h3{margin:0}
       const now = entries.filter(e => e.isIntersecting).map(e => e.target);
       now.forEach(n => io.unobserve(n));
       show(now);
-    }, {rootMargin: '0px 0px -8% 0px'});
+    }, {threshold: 0.01});
     const items = [...document.querySelectorAll('.rv')];
     show(items.filter(n => n.getBoundingClientRect().top < innerHeight * 0.92));
     items.filter(n => !n.classList.contains('in')).forEach(n => io.observe(n));
+    // At the bottom of the page nothing more can scroll into view: show whatever is left.
+    const rest = () => {
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
+        const left = items.filter(n => !n.classList.contains('in'));
+        left.forEach(n => io.unobserve(n));
+        show(left);
+      }
+    };
+    addEventListener('scroll', rest, {passive: true});
     document.documentElement.classList.add('reveal');
+    rest();
   }
 }
 </script>
