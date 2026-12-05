@@ -38,11 +38,14 @@ nav ul a{color:var(--soft)}
 nav ul a:hover{color:var(--acc);text-decoration:none}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,36px)}
 .hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,3.5vw,44px);align-items:center}
+.hero{border-top:3px solid var(--acc)}
 .hero img{width:clamp(120px,16vw,188px);aspect-ratio:1;border-radius:14px;object-fit:cover;display:block}
 .role{color:var(--acc);margin:10px 0 16px;font-size:15px}
 .pitch{font-size:17.5px;max-width:36em}
+.hl{color:var(--acc);font-weight:500}
+.hl2{color:var(--warm);font-weight:500}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;background:var(--raise);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13.5px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;background:var(--raise);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13.5px}
 .links a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
 .links a.main{background:var(--acc);border-color:var(--acc);color:var(--panel)}
 .links a.main:hover{filter:brightness(1.08);color:var(--panel)}
@@ -80,7 +83,8 @@ footer h3{margin:0}
 .find li{gap:8px}
 .find li span{flex:none}
 @media(max-width:900px){.threads,.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero img{width:132px}.pubs{grid-template-columns:minmax(0,1fr)}.yr{padding-bottom:0}.pub{border-top:0;padding-top:2px}.pitch{font-size:16.5px}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero{border-top:3px solid var(--acc)}
+.hero img{width:132px}.pubs{grid-template-columns:minmax(0,1fr)}.yr{padding-bottom:0}.pub{border-top:0;padding-top:2px}.pitch{font-size:16.5px}}
 </style>
 </head>
 <body>
@@ -95,13 +99,13 @@ footer h3{margin:0}
   <img src="assets/cristiano.jpg" alt="Portrait of Cristiano Migali" width="188" height="188">
   <div>
     <h1>Cristiano Migali</h1>
-    <p class="role">PhD Student in Machine Learning @ PoliMi</p>
-    <p class="pitch">I work on the theory of online learning. Lately I focus on learning from feedback beyond numerical rewards: preferences, partial rankings, pass/fail benchmark results.</p>
+    <p class="role"><span aria-hidden="true">🧑‍🎓</span> PhD Student in Machine Learning @ PoliMi</p>
+    <p class="pitch">I work on the <b class="hl">theory of online learning</b>. Lately I focus on learning from <b class="hl2">feedback beyond numerical rewards</b>: preferences, partial rankings, pass/fail benchmark results.</p>
     <div class="links">
-      <a class="main" href="mailto:cristiano.migali@polimi.it">Email</a>
-      <a href="https://scholar.google.com/citations?user=GwD8QoQAAAAJ">Google Scholar</a>
-      <a href="https://www.linkedin.com/in/migwings">LinkedIn</a>
-      <a href="https://github.com/m1gwings">GitHub</a>
+      <a class="main" href="mailto:cristiano.migali@polimi.it"><span aria-hidden="true">✉️</span>Email</a>
+      <a href="https://scholar.google.com/citations?user=GwD8QoQAAAAJ"><span aria-hidden="true">🎓</span>Google Scholar</a>
+      <a href="https://www.linkedin.com/in/migwings"><span aria-hidden="true">💼</span>LinkedIn</a>
+      <a href="https://github.com/m1gwings"><span aria-hidden="true">💻</span>GitHub</a>
     </div>
   </div>
 </div></header>
