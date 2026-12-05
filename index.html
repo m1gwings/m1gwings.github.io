@@ -59,7 +59,12 @@ nav ul a:hover{color:var(--acc);text-decoration:none}
 @media(prefers-reduced-motion:reduce){.news-items{gap:10px}.news-item{grid-area:auto}.news-item[aria-hidden=true]{opacity:1;visibility:visible}.news-dots{display:none}}
 .threads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .threads article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.threads article{display:flex;flex-direction:column}
 .threads p{color:var(--soft);font-size:15px}
+.res{list-style:none;margin:auto 0 0;padding:0}
+.res li{padding-block:9px;border-top:1px solid var(--line);font-size:14.5px;display:grid;gap:2px}
+.where{font-family:"Fira Mono","Noto Color Emoji",ui-monospace,monospace;font-size:12.5px;color:var(--soft)}
+.where .tag{margin-left:6px}
 .pubs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 24px}
 .pubs h3{grid-column:1/-1;font-family:"Fira Mono",monospace;font-size:13px;color:var(--faint);margin:22px 0 4px}
 .pubs h3:first-child{margin-top:0}
@@ -101,7 +106,7 @@ footer h3{margin:0}
   <div>
     <h1>Cristiano Migali</h1>
     <p class="role"><span class="emo" aria-hidden="true">👨🏻‍🎓</span> PhD Student in Machine Learning @ PoliMi</p>
-    <p class="pitch">I work on the theory of <b class="hl">online learning</b>. Lately I focus on learning from feedback <b class="hl">beyond rewards</b>: preferences, partial rankings, pass/fail benchmark results.</p>
+    <p class="pitch">I work on the theory of <b class="hl">online learning</b>. Lately I focus on learning from feedback <b class="hl">beyond rewards</b>: preferences, partial rankings, benchmarks.</p>
     <div class="links">
       <a href="mailto:cristiano.migali@polimi.it"><span class="emo" aria-hidden="true">✉️</span>Email</a>
       <a href="https://scholar.google.com/citations?user=GwD8QoQAAAAJ"><span class="emo" aria-hidden="true">🎓</span>Google Scholar</a>
@@ -121,16 +126,28 @@ footer h3{margin:0}
   <h2>Research</h2>
   <div class="threads">
     <article>
-      <h3>Bandits with Ranking Feedback</h3>
-      <p>Each round the learner picks a set of items and observes only how they are ranked, under models such as Plackett–Luce and random utility models, possibly with the ranking stopped early. I prove worst-case regret bounds for these settings.</p>
+      <h3>Combinatorial Bandits with Ranking Feedback</h3>
+      <p>In each round, the learner picks a set of items and observes how they are ranked. The goal is to find the best set.</p>
+      <ul class="res">
+        <li><span>Under the Plackett–Luce choice model</span><span class="where"><a href="https://openreview.net/forum?id=WQRctuq1Rz">NeurIPS 2026</a> · EWRL 2026</span></li>
+        <li><span>Under log-concave random utility models</span><span class="where">under review</span></li>
+      </ul>
     </article>
     <article>
       <h3>Learning to Rank from Incomplete Rankings</h3>
-      <p>Recovering a global order of many items when every observation ranks only a few of them, including when items in low positions are systematically cut off.</p>
+      <p>Recovering a global ranking of the items by aggregating incomplete rankings: sparse preferences, each over only a few items.</p>
+      <ul class="res">
+        <li><span>Aggregating incomplete rankings</span><span class="where"><a href="https://proceedings.mlr.press/v306/migali26a.html">ICML 2026</a></span></li>
+        <li><span>Robust to positional censoring</span><span class="where"><a href="https://openreview.net/pdf?id=ZAFUMnQ7Xe">EIML @ ICML 2026</a> <span class="tag"><span class="emo" aria-hidden="true">✨</span> Spotlight</span></span></li>
+      </ul>
     </article>
     <article>
-      <h3>Rising Bandits</h3>
-      <p>Bandits whose rewards grow over time, as the accuracy of a model does while it trains. I study how much regret is unavoidable and how to match it.</p>
+      <h3>Restless Rising Bandits</h3>
+      <p>Bandits whose expected rewards grow over time, for example the accuracy of several models trained in parallel.</p>
+      <ul class="res">
+        <li><span>A regret lower bound and a tighter upper bound</span><span class="where"><a href="https://openreview.net/forum?id=9tCJHfF6M4">NeurIPS 2025</a></span></li>
+        <li><span>Minimax-optimal regret</span><span class="where">JMLR (accepted with minor revisions)</span></li>
+      </ul>
     </article>
   </div>
 </div></section>
@@ -139,7 +156,7 @@ footer h3{margin:0}
   <h2>Publications</h2>
   <div class="pubs">
     <h3>Journal</h3>
-    <span class="yr">2026</span><p class="pub"><span class="t">Near-Optimal Regret Lower and Upper Bounds for Restless Rising Bandits</span><span class="a"><u>Cristiano Migali</u>, Marco Mussi, Gianmarco Genalti, Alberto Maria Metelli</span><span class="v">Journal of Machine Learning Research · accepted with minor revisions</span></p>
+    <span class="yr">2026</span><p class="pub"><span class="t">Near-Optimal Regret Lower and Upper Bounds for Restless Rising Bandits</span><span class="a"><u>Cristiano Migali</u>, Marco Mussi, Gianmarco Genalti, Alberto Maria Metelli</span><span class="v">Journal of Machine Learning Research (accepted with minor revisions)</span></p>
     <h3>Conferences</h3>
     <span class="yr">2026</span><p class="pub"><span class="t">Worst-Case Regret Bounds for Combinatorial Bandits with Ranking Feedback</span><span class="a"><u>Cristiano Migali</u>, Gianmarco Genalti, Alberto Maria Metelli, Marco Mussi</span><span class="v">NeurIPS 2026</span></p>
     <span class="yr">2026</span><p class="pub"><a class="t" href="https://proceedings.mlr.press/v306/migali26a.html">Learning to Rank from Incomplete Rankings</a><span class="a"><u>Cristiano Migali</u>, Gianmarco Genalti, Alberto Maria Metelli, Marco Mussi</span><span class="v">ICML 2026, PMLR 306</span></p>
