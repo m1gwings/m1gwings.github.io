@@ -46,8 +46,17 @@ nav ul a:hover{color:var(--acc);text-decoration:none}
 .links a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
 .links a.main{background:var(--acc);border-color:var(--acc);color:#1c1d20;font-weight:500}
 .links a.main:hover{filter:brightness(1.08);color:#1c1d20}
-.news{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;border-left:3px solid var(--acc);padding:16px 22px}
+.news{border-left:3px solid var(--acc);padding:14px 22px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
+.news-head{margin:0;font-size:12.5px;color:var(--faint)}
+.news-items{grid-column:1/-1;display:grid}
+.news-item{grid-area:1/1;margin:0;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;transition:opacity .4s}
+.news-item[aria-hidden=true]{opacity:0;visibility:hidden}
 .news strong{font-weight:500;font-size:14px;color:var(--acc)}
+.news-dots{grid-row:1;grid-column:2;display:flex;gap:6px;align-items:center}
+.news-dots button{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.news-dots button::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--line)}
+.news-dots button[aria-current=true]::before{background:var(--acc)}
+@media(prefers-reduced-motion:reduce){.news-items{gap:10px}.news-item{grid-area:auto}.news-item[aria-hidden=true]{opacity:1;visibility:visible}.news-dots{display:none}}
 .threads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .threads article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .threads p{color:var(--soft);font-size:15px}
@@ -106,9 +115,10 @@ footer h3{margin:0}
   </div>
 </div></header>
 
-<section class="band" aria-label="News" style="padding-block:0"><div class="wrap panel news">
-  <strong>🇦🇺 @ NeurIPS 2026 in Sydney</strong>
-  <span>Poster #S910, <em>Worst-Case Regret Bounds for Combinatorial Bandits with Ranking Feedback</em>, Tuesday 8 December, 10:00–13:00. Come and say hi.</span>
+<section class="band" id="news" aria-label="News" style="padding-block:0" hidden><div class="wrap panel news">
+  <h2 class="news-head">News</h2>
+  <div class="news-items" aria-live="polite"></div>
+  <div class="news-dots" role="group" aria-label="Choose a news item"></div>
 </div></section>
 
 <section class="band" id="research"><div class="wrap">
@@ -184,5 +194,53 @@ footer h3{margin:0}
 </div></footer>
 
 
+<script>
+{
+  // News: each item shows from `from` until `until` (ISO times with offset). The section hides when none is live;
+  // with several, they take turns every few seconds (all listed at once under reduced motion).
+  const NEWS = [
+    {from: '2026-11-01T00:00:00+01:00', until: '2026-12-08T13:00:00+11:00', label: '🇦🇺 @ NeurIPS 2026 in Sydney',
+     parts: ['Poster #S910, ', {em: 'Worst-Case Regret Bounds for Combinatorial Bandits with Ranking Feedback'}, ', Tuesday 8 December, 10:00–13:00. Come and say hi.']},
+  ];
+  const section = document.getElementById('news'), list = section.querySelector('.news-items'), dots = section.querySelector('.news-dots');
+  const now = Date.now();
+  const live = NEWS.filter(n => (!n.from || Date.parse(n.from) <= now) && now < Date.parse(n.until));
+  if (live.length) {
+    const items = live.map(n => {
+      const item = document.createElement('p'), label = document.createElement('strong'), text = document.createElement('span');
+      item.className = 'news-item';
+      label.textContent = n.label;
+      n.parts.forEach(part => {
+        if (typeof part === 'string') text.append(part);
+        else { const em = document.createElement('em'); em.textContent = part.em; text.append(em); }
+      });
+      item.append(label, text);
+      list.append(item);
+      return item;
+    });
+    let shown = 0, timer = null;
+    const show = i => {
+      shown = i;
+      items.forEach((item, k) => item.setAttribute('aria-hidden', k !== i));
+      [...dots.children].forEach((dot, k) => dot.setAttribute('aria-current', k === i));
+    };
+    if (items.length > 1) {
+      items.forEach((_, k) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `News ${k + 1} of ${items.length}`);
+        dot.addEventListener('click', () => show(k));
+        dots.append(dot);
+      });
+      const roll = () => { timer = setInterval(() => show((shown + 1) % items.length), 7000); };
+      section.addEventListener('mouseenter', () => clearInterval(timer));
+      section.addEventListener('mouseleave', roll);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) roll();
+    }
+    show(0);
+    section.hidden = false;
+  }
+}
+</script>
 </body>
 </html>
