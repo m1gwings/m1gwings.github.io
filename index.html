@@ -94,6 +94,8 @@ a.t:hover{color:var(--acc)}
 .it a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .it a:hover{color:var(--acc);text-decoration-color:currentColor}
 .when{font-family:"Fira Mono",ui-monospace,monospace;font-size:12.5px;color:var(--faint);white-space:nowrap}
+.box li.sub{display:block;border-top:0;padding:0 0 2px;font-family:"Fira Mono",ui-monospace,monospace;font-size:12.5px;color:var(--soft)}
+.box li.sub+li{border-top:0}
 .d{grid-column:1/-1;color:var(--soft);font-size:13.5px}
 footer .wrap{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px}
 footer h3{margin:0}
@@ -192,7 +194,7 @@ footer h3{margin:0}
       <li><span class="it">B.Sc. in Engineering of Computing Systems</span><span class="when">2020–2023</span><span class="d">PoliMi, 110/110 cum laude</span></li>
     </ul></div>
       <div class="box"><h3><span class="emo" aria-hidden="true">🤝🏻</span> Service</h3><ul>
-      <li><span class="it">Reviewer</span><span class="when">2025–now</span><span class="d">NeurIPS 2025, 2026 · ICML 2026 · AISTATS 2027</span></li>
+      <li class="sub">Reviewer</li><li><span class="it">NeurIPS</span><span class="when">2025, 2026</span></li><li><span class="it">ICML</span><span class="when">2026</span></li><li><span class="it">AISTATS</span><span class="when">2027</span></li>
     </ul></div>
     </div>
     <div class="stack">
