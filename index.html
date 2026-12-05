@@ -15,12 +15,12 @@
    COLOUR Desk's slate ground, light ink, sage accent, amber for highlights; a light version of the same
    TYPE Fira Sans + Fira Mono
    LAYOUT laptop: portrait left, name, role, pitch and links right; phone: portrait above the text */
-:root{color-scheme:light;--bg:#fff;--panel:#fff;--raise:#f4f6f9;--line:#e2e6eb;--ink:#1b1f24;--soft:#59636e;--faint:#8b949e;--acc:#1f5fd6;--acc-soft:#eaf1fd}
+:root{color-scheme:light;--bg:#fff;--panel:#fff;--raise:#f4f6f9;--line:#e2e6eb;--ink:#1b1f24;--soft:#59636e;--faint:#8b949e;--acc:#3474e0;--acc-soft:#f1f6fe}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Fira Sans","Noto Color Emoji",system-ui,sans-serif;overflow-x:clip}
-.mono,nav,h2,h3,.role,.links a,.yr,.pub .v,.tag,.venues,.cols li span,.news b{font-weight:600}
-.news strong{font-family:"Fira Mono","Noto Color Emoji",ui-monospace,monospace}
+.mono,nav,h2,h3,.role,.links a,.yr,.pub .v,.tag,.venues,.cols li span,.news strong{font-family:"Fira Mono","Noto Color Emoji",ui-monospace,monospace}
+.news b{font-weight:600}
 a{color:var(--acc);text-decoration:none}
 .emo{font-family:"Noto Color Emoji",sans-serif;font-style:normal;font-weight:400}
 a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -42,12 +42,10 @@ nav ul a:hover{color:var(--acc);text-decoration:none}
 .hero img{width:clamp(120px,16vw,188px);aspect-ratio:1;border-radius:14px;object-fit:cover;display:block}
 .role{color:var(--soft);margin:10px 0 16px;font-size:15px}
 .pitch{font-size:17.5px;max-width:36em}
-.hl{color:var(--acc);font-weight:500}
+.hl{color:var(--ink);font-weight:600}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .links a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;background:var(--raise);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13.5px}
 .links a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
-.links a.main{background:var(--acc-soft);border-color:color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc);font-weight:500}
-.links a.main:hover{border-color:var(--acc);color:var(--acc)}
 .news{border-left:3px solid var(--acc);background:var(--acc-soft);border-color:color-mix(in srgb,var(--acc) 22%,transparent);border-left-color:var(--acc);padding:14px 22px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
 .news-head{margin:0;font-size:12.5px;color:var(--faint)}
 .news-items{grid-column:1/-1;display:grid}
@@ -95,7 +93,7 @@ footer h3{margin:0}
 <div class="band" style="padding-block:0"><div class="wrap">
 <nav aria-label="Sections">
   <a class="me" href="#top">~/cristiano</a>
-  <ul><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#teaching">Teaching and service</a></li><li><a href="#contact">Find me</a></li></ul>
+  <ul><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#teaching">Teaching and Service</a></li><li><a href="#contact">Find Me</a></li></ul>
 </nav>
 </div></div>
 
@@ -104,9 +102,9 @@ footer h3{margin:0}
   <div>
     <h1>Cristiano Migali</h1>
     <p class="role"><span class="emo" aria-hidden="true">👨🏻‍🎓</span> PhD Student in Machine Learning @ PoliMi</p>
-    <p class="pitch">I work on the <b class="hl">theory of online learning</b>. Lately I focus on learning from <b class="hl">feedback beyond numerical rewards</b>: preferences, partial rankings, pass/fail benchmark results.</p>
+    <p class="pitch">I work on the theory of online learning. Lately I focus on learning from <b class="hl">feedback beyond numerical rewards</b>: preferences, partial rankings, pass/fail benchmark results.</p>
     <div class="links">
-      <a class="main" href="mailto:cristiano.migali@polimi.it"><span class="emo" aria-hidden="true">✉️</span>Email</a>
+      <a href="mailto:cristiano.migali@polimi.it"><span class="emo" aria-hidden="true">✉️</span>Email</a>
       <a href="https://scholar.google.com/citations?user=GwD8QoQAAAAJ"><span class="emo" aria-hidden="true">🎓</span>Google Scholar</a>
       <a href="https://www.linkedin.com/in/migwings"><span class="emo" aria-hidden="true">💼</span>LinkedIn</a>
       <a href="https://github.com/m1gwings"><span class="emo" aria-hidden="true">💻</span>GitHub</a>
@@ -124,17 +122,17 @@ footer h3{margin:0}
   <h2>Research</h2>
   <div class="threads">
     <article>
-      <h3>Bandits with ranking feedback</h3>
+      <h3>Bandits with Ranking Feedback</h3>
       <p>Each round the learner picks a set of items and observes only how they are ranked, under models such as Plackett–Luce and random utility models, possibly with the ranking stopped early. I prove worst-case regret bounds for these settings.</p>
       <p class="venues">NeurIPS 2026 · EWRL 2026 · two manuscripts under review</p>
     </article>
     <article>
-      <h3>Learning to rank from incomplete rankings</h3>
+      <h3>Learning to Rank from Incomplete Rankings</h3>
       <p>Recovering a global order of many items when every observation ranks only a few of them, including when items in low positions are systematically cut off.</p>
       <p class="venues">ICML 2026 · EIML workshop @ ICML 2026, spotlight</p>
     </article>
     <article>
-      <h3>Rising bandits</h3>
+      <h3>Rising Bandits</h3>
       <p>Bandits whose rewards grow over time, as the accuracy of a model does while it trains. I study how much regret is unavoidable and how to match it.</p>
       <p class="venues">NeurIPS 2025 · JMLR, accepted with minor revisions</p>
     </article>
@@ -153,35 +151,35 @@ footer h3{margin:0}
     <h3>Workshops</h3>
     <span class="yr">2026</span><p class="pub"><span class="t">Combinatorial Bandits with Plackett–Luce Feedback: A Worst-Case Analysis</span><span class="a"><u>Cristiano Migali</u>, Gianmarco Genalti, Alberto Maria Metelli, Marco Mussi</span><span class="v">European Workshop on Reinforcement Learning (EWRL 2026)</span></p>
     <span class="yr">2026</span><p class="pub"><a class="t" href="https://openreview.net/pdf?id=ZAFUMnQ7Xe">Robust Learning to Rank from Incomplete Rankings under Positional Censoring</a><span class="a"><u>Cristiano Migali</u>, Gianmarco Genalti, Alberto Maria Metelli, Marco Mussi</span><span class="v">EIML workshop @ ICML 2026 <span class="tag">Spotlight</span></span></p>
-    <h3>Under review</h3>
+    <h3>Under Review</h3>
     <span class="yr">2026</span><p class="pub"><span class="t">Worst-Case Regret Bounds for Combinatorial Bandits with Stopped Ranking Feedback</span><span class="a"><u>Cristiano Migali</u>, Gianmarco Genalti, Alberto Maria Metelli, Marco Mussi</span><span class="v">Journal of Artificial Intelligence Research</span></p>
     <span class="yr">2026</span><p class="pub"><span class="t">Combinatorial Bandits with Random Utility Model Feedback</span><span class="a"><u>Cristiano Migali</u>, Diego Alovisetti, Gianmarco Genalti, Marco Mussi, Alberto Maria Metelli</span><span class="v">Manuscript</span></p>
   </div>
 </div></section>
 
 <section class="band" id="teaching"><div class="wrap">
-  <h2>Teaching and service</h2>
+  <h2>Teaching and Service</h2>
   <div class="cols">
     <div><h3>Teaching</h3><ul>
-      <li>Teaching assistant, Computer Science<span>C and Fortran exercise sessions for about 190 civil engineering students, Politecnico di Milano, 2026</span></li>
-      <li>Tutorial on tabular reinforcement learning<span>Reinforcement Learning Summer School (RLSS), Milan, 2026</span></li>
-      <li>Co-supervisor of two M.Sc. research projects<span>Benchmarking from binary feedback; learning from incomplete preferences with item features</span></li>
+      <li>Teaching Assistant, Computer Science<span>C and Fortran exercise sessions for about 190 civil engineering students, Politecnico di Milano, 2026</span></li>
+      <li>Tutorial on Tabular Reinforcement Learning<span>Reinforcement Learning Summer School (RLSS), Milan, 2026</span></li>
+      <li>Co-Supervisor of Two M.Sc. Research Projects<span>Benchmarking from binary feedback; learning from incomplete preferences with item features</span></li>
     </ul></div>
     <div><h3>Service</h3><ul>
       <li>Reviewer<span>NeurIPS 2025 and 2026, ICML 2026, AISTATS 2027</span></li>
-      <li>Pre-screening evaluator<span>ELLIS PhD Program, 2026</span></li>
+      <li>Pre-Screening Evaluator<span>ELLIS PhD Program, 2026</span></li>
       <li>Volunteer<span>RLSS 2026, co-organized with the ELLIS Unit Milan</span></li>
     </ul></div>
     <div><h3>Before the PhD</h3><ul>
       <li>M.Sc. and B.Sc. in Computer Science and Engineering<span>Politecnico di Milano, both 110/110 cum laude</span></li>
       <li>Italian Olympiad in Informatics, CyberChallenge.IT<span>Competitive programming and security, 2018–2020</span></li>
-      <li>Open-source Go libraries<span><a href="https://github.com/m1gwings/treedrawer">treedrawer</a> draws trees in the terminal; <a href="https://github.com/m1gwings/livegollection">livegollection</a> syncs collections over WebSockets</span></li>
+      <li>Open-Source Go Libraries<span><a href="https://github.com/m1gwings/treedrawer">treedrawer</a> draws trees in the terminal; <a href="https://github.com/m1gwings/livegollection">livegollection</a> syncs collections over WebSockets</span></li>
     </ul></div>
   </div>
 </div></section>
 
 <footer class="band" id="contact"><div class="wrap">
-  <h3>Find me</h3>
+  <h3>Find Me</h3>
   <ul class="find">
     <li><span class="emo" aria-hidden="true">📍</span>Office 21, Building 21, DEIB, Politecnico di Milano</li>
     <li><span class="emo" aria-hidden="true">✉️</span><a href="mailto:cristiano.migali@polimi.it">cristiano.migali@polimi.it</a></li>
