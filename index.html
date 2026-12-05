@@ -19,7 +19,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Fira Sans","Noto Color Emoji",system-ui,sans-serif;overflow-x:clip}
-.mono,nav,h2,h3,.role,.links a,.yr,.pub .v,.tag,.venues,.cols li span,.news strong{font-family:"Fira Mono","Noto Color Emoji",ui-monospace,monospace}
+.mono,nav,h2,h3,.role,.links a,.yr,.pub .v,.tag,.cols li span,.news strong{font-family:"Fira Mono","Noto Color Emoji",ui-monospace,monospace}
 .news b{font-weight:600}
 a{color:var(--acc);text-decoration:none}
 .emo{font-family:"Noto Color Emoji",sans-serif;font-style:normal;font-weight:400}
@@ -60,7 +60,6 @@ nav ul a:hover{color:var(--acc);text-decoration:none}
 .threads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .threads article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .threads p{color:var(--soft);font-size:15px}
-.threads .venues{font-size:12.5px;color:var(--ink);margin:0}
 .pubs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 24px}
 .pubs h3{grid-column:1/-1;font-family:"Fira Mono",monospace;font-size:13px;color:var(--faint);margin:22px 0 4px}
 .pubs h3:first-child{margin-top:0}
@@ -124,17 +123,14 @@ footer h3{margin:0}
     <article>
       <h3>Bandits with Ranking Feedback</h3>
       <p>Each round the learner picks a set of items and observes only how they are ranked, under models such as Plackett–Luce and random utility models, possibly with the ranking stopped early. I prove worst-case regret bounds for these settings.</p>
-      <p class="venues">NeurIPS 2026 · EWRL 2026 · two manuscripts under review</p>
     </article>
     <article>
       <h3>Learning to Rank from Incomplete Rankings</h3>
       <p>Recovering a global order of many items when every observation ranks only a few of them, including when items in low positions are systematically cut off.</p>
-      <p class="venues">ICML 2026 · EIML workshop @ ICML 2026, spotlight</p>
     </article>
     <article>
       <h3>Rising Bandits</h3>
       <p>Bandits whose rewards grow over time, as the accuracy of a model does while it trains. I study how much regret is unavoidable and how to match it.</p>
-      <p class="venues">NeurIPS 2025 · JMLR, accepted with minor revisions</p>
     </article>
   </div>
 </div></section>
