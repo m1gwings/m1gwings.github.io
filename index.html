@@ -19,7 +19,8 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Fira Sans","Noto Color Emoji",system-ui,sans-serif;overflow-x:clip}
-.mono,nav,h2,h3,.role,.links a,.yr,.pub .v,.tag,.venues,.cols li span,.news strong{font-family:"Fira Mono","Noto Color Emoji",ui-monospace,monospace}
+.mono,nav,h2,h3,.role,.links a,.yr,.pub .v,.tag,.venues,.cols li span,.news b{font-weight:600}
+.news strong{font-family:"Fira Mono","Noto Color Emoji",ui-monospace,monospace}
 a{color:var(--acc);text-decoration:none}
 .emo{font-family:"Noto Color Emoji",sans-serif;font-style:normal;font-weight:400}
 a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -197,7 +198,7 @@ footer h3{margin:0}
   // with several, they take turns every few seconds (all listed at once under reduced motion).
   const NEWS = [
     {from: '2026-11-01T00:00:00+01:00', until: '2026-12-08T13:00:00+11:00', emoji: '🇦🇺', label: '@ NeurIPS 2026 in Sydney',
-     parts: ['Poster #S910, ', {em: 'Worst-Case Regret Bounds for Combinatorial Bandits with Ranking Feedback'}, ', Tuesday 8 December, 10:00–13:00. Come and say hi.']},
+     parts: [{b: 'Poster #S910'}, ', ', {em: 'Worst-Case Regret Bounds for Combinatorial Bandits with Ranking Feedback'}, ', ', {b: 'Tuesday 8 December, 10:00–13:00'}, '. Come and say hi.']},
   ];
   const section = document.getElementById('news'), list = section.querySelector('.news-items'), dots = section.querySelector('.news-dots');
   const now = Date.now();
@@ -206,11 +207,11 @@ footer h3{margin:0}
     const items = live.map(n => {
       const item = document.createElement('p'), label = document.createElement('strong'), text = document.createElement('span');
       item.className = 'news-item';
-      if (n.emoji) { const e = document.createElement('span'); e.className = 'emo'; e.setAttribute('aria-hidden', 'true'); e.textContent = n.emoji + ' '; label.append(e); }
       label.append(n.label);
+      if (n.emoji) { const e = document.createElement('span'); e.className = 'emo'; e.setAttribute('aria-hidden', 'true'); e.textContent = n.emoji; e.style.marginLeft = '.4em'; label.append(e); }
       n.parts.forEach(part => {
         if (typeof part === 'string') text.append(part);
-        else { const em = document.createElement('em'); em.textContent = part.em; text.append(em); }
+        else { const el = document.createElement(part.b ? 'b' : 'em'); el.textContent = part.b || part.em; text.append(el); }
       });
       item.append(label, text);
       list.append(item);
