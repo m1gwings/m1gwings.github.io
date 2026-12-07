@@ -66,6 +66,9 @@ section,footer{scroll-margin-top:64px}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .links a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;background:var(--raise);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:13.5px}
 .links a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+.links .cv-link{gap:7px;background:var(--acc-soft);border-color:color-mix(in srgb,var(--acc) 24%,var(--line));padding-block:4px}
+.cv-label{display:grid;gap:1px;line-height:1.2}
+.cv-date{font-size:11px;color:var(--soft);white-space:nowrap}
 .news{border-left:3px solid var(--acc);background:var(--acc-soft);border-color:color-mix(in srgb,var(--acc) 22%,transparent);border-left-color:var(--acc);padding:14px 22px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
 .news-head{margin:0;font-size:12.5px;color:var(--faint)}
 .news-items{grid-column:1/-1;display:grid}
@@ -133,6 +136,7 @@ footer h3{margin:0}
     <p class="role"><span class="emo" aria-hidden="true">👨🏻‍🎓</span> PhD Student in Machine Learning @ PoliMi</p>
     <p class="pitch">I work on the theory of <b class="hl">online learning</b>. Lately I focus on learning from feedback <b class="hl">beyond rewards</b>: preferences, partial rankings, benchmarks.</p>
     <div class="links">
+      <a class="cv-link" href="assets/cristiano-migali-cv.pdf" download="Cristiano_Migali_CV.pdf"><span class="emo" aria-hidden="true">📄</span><span class="cv-label">Download CV (PDF)<span class="cv-date">Updated <time datetime="2026-12-06">6 Dec 2026</time></span></span></a>
       <a href="mailto:cristiano.migali@polimi.it"><span class="emo" aria-hidden="true">✉️</span>Email</a>
       <a href="https://scholar.google.com/citations?user=GwD8QoQAAAAJ"><span class="emo" aria-hidden="true">📚</span>Google Scholar</a>
       <a href="https://www.linkedin.com/in/migwings"><span class="emo" aria-hidden="true">💼</span>LinkedIn</a>
